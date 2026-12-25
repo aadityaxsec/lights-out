@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lights Out Game - Project Report</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --line: #d7dfcc;
+      --accent: #4f7f2f;
+      --accent-soft: #eef6e6;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f3f5f1;
+      line-height: 1.55;
+      font-size: 11.5pt;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 18px auto;
+      background: var(--bg);
+      padding: 20mm 16mm;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    }
+    h1, h2, h3 { color: #24461a; margin: 0 0 10px; line-height: 1.25; }
+    h1 { font-size: 24pt; margin-bottom: 6px; }
+    h2 {
+      font-size: 14pt;
+      margin-top: 20px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #dbe7cf;
+    }
+    h3 { font-size: 12pt; margin-top: 14px; margin-bottom: 6px; color: #355f28; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 6px 0 12px 20px; padding: 0; }
+    li { margin-bottom: 5px; }
+    .subtitle {
+      font-size: 11pt;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      padding: 12px 14px;
+      background: #f8fbf4;
+      border: 1px solid #dfe8d4;
+      border-radius: 8px;
+      margin: 14px 0 18px;
+      font-size: 10.5pt;
+    }
+    .meta strong { color: #2f5f22; }
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid #7aa85a;
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+      border-radius: 0 6px 6px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 10.5pt;
+    }
+    th, td {
+      border: 1px solid #cfdbc2;
+      padding: 8px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { background: #eff6e8; color: #2f5a23; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f4f6f2;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    .kbd {
+      display: inline-block;
+      border: 1px solid #bfcdb4;
+      border-bottom-width: 2px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #fafcf8;
+      font-size: 0.9em;
+      font-family: inherit;
+    }
+    .small { color: var(--muted); font-size: 10pt; }
+    .footer {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #dbe5d1;
+      font-size: 10pt;
+      color: var(--muted);
+      text-align: center;
+    }
+    .page-break { page-break-before: always; }
+    @media print {
+      body { background: #fff; }
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      h2, h3 { page-break-after: avoid; }
+      table, .note, .meta { page-break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+    }
+    @page {
+      size: A4;
+      margin: 16mm 14mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Lights Out Game</h1>
+    <p class="subtitle">Project Report &mdash; Internet and Web Technology (IWT)</p>
+
+    <div class="meta">
+      <div><strong>Project Name:</strong> Lights Out Game</div>
+      <div><strong>Type:</strong> Web-based Puzzle Game</div>
+      <div><strong>Technologies:</strong> HTML, CSS, JavaScript</div>
+      <div><strong>Run Method:</strong> Open <code>index.html</code> in browser</div>
+    </div>
+
+    <h2>1. Project Overview</h2>
+    <p>
+      This project is a web-based <strong>Lights Out</strong> puzzle game developed using
+      <strong>HTML, CSS, and JavaScript</strong>. The objective of the game is to turn
+      <strong>all the lights OFF</strong> on the board.
+    </p>
+    <p>
+      The game is inspired by the classic Lights Out puzzle (and the reference site lightsout.ir) and includes
+      additional features such as board size selection, dark/light mode, color themes, predefined levels,
+      score calculation, win animation, tutorial mode, and save/resume functionality.
+    </p>
+
+    <h2>2. Technologies Used</h2>
+    <table>
+      <thead>
+        <tr><th>Technology</th><th>Use in Project</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>HTML</td><td>Creates the structure of the game (board, buttons, status bar, modals, tutorial, level menu).</td></tr>
+        <tr><td>CSS</td><td>Handles layout, responsive design, colors, dark mode, themes, board styling, and animations.</td></tr>
+        <tr><td>JavaScript</td><td>Implements game logic, timer, scoring, level generation, event handling, localStorage save/resume.</td></tr>
+      </tbody>
+    </table>
+    <p class="small">Note: No external library is required for game logic. Google Fonts is used for typography (fallback fonts work offline).</p>
+
+    <h2>3. Project Files</h2>
+    <table>
+      <thead>
+        <tr><th>File</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>Main HTML page containing the game UI structure.</td></tr>
+        <tr><td><code>style.css</code></td><td>All styling, theme variables, dark mode, responsive rules, animations.</td></tr>
+        <tr><td><code>script.js</code></td><td>Complete game logic and interactivity.</td></tr>
+        <tr><td><code>REPORT.md</code></td><td>Markdown report.</td></tr>
+        <tr><td><code>REPORT.html / REPORT.pdf</code></td><td>Printable/PDF report.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. How to Run the Project</h2>
+    <ol>
+      <li>Download and unzip the project folder.</li>
+      <li>Open <code>lights-out/index.html</code> in any modern web browser.</li>
+      <li>The game starts immediately (no installation or server required).</li>
+    </ol>
+
+    <h2>5. Game Rules (How Lights Out Works)</h2>
+    <ul>
+      <li>The board is a grid of lights (some ON, some OFF).</li>
+      <li>When the player clicks a light, that light toggles (ON/OFF).</li>
+      <li>The same click also toggles its 4 adjacent neighbors: <strong>Up, Down, Left, Right</strong>.</li>
+      <li>The player wins the level when <strong>all lights are turned OFF</strong>.</li>
+    </ul>
+    <div class="note">
+      <strong>Example:</strong> Clicking the center cell affects a "+" shape (center + top + bottom + left + right).
+    </div>
+
+    <h2>6. Features Implemented</h2>
+
+    <h3>6.1 Difficulty / Board Size Selector</h3>
+    <ul>
+      <li><strong>3x3</strong> (Easy)</li>
+      <li><strong>5x5</strong> (Classic)</li>
+      <li><strong>7x7</strong> (Hard)</li>
+    </ul>
+    <p><strong>Working:</strong> When the user selects a size, JavaScript updates <code>gridSize</code>, rebuilds the board dynamically using <code>buildBoard()</code>, and loads Level 1 for that board size. If a run is active, a confirmation modal is shown before switching.</p>
+
+    <h3>6.2 Dark / Light Mode Toggle</h3>
+    <p><strong>Working:</strong> The toggle button sets <code>data-mode="dark"</code> or <code>data-mode="light"</code> on the <code>&lt;body&gt;</code>. CSS variables change the colors automatically. The selected mode is saved in <code>localStorage</code>.</p>
+
+    <h3>6.3 Color Themes (Skins)</h3>
+    <p>Available themes: <strong>Lime, Ocean, Sunset, Violet</strong>.</p>
+    <p><strong>Working:</strong> Clicking a theme swatch sets <code>data-theme</code> on the body. CSS defines different color variable values for each theme (accent, glow, board, light colors). The selected theme is saved and restored on reload.</p>
+
+    <h3>6.4 Win Animation (Confetti / Glow Effect)</h3>
+    <p><strong>Working:</strong> When a level is solved, <code>handleWin()</code> adds a win animation class to the board and calls <code>triggerConfetti()</code>. Confetti pieces are created dynamically as elements with random color, position, speed, and rotation, then removed after the animation.</p>
+
+    <h3>6.5 Better Scoring System</h3>
+    <p>Score formula used on each win:</p>
+    <div class="note">
+      <code>roundScore = max(10, (timeLeft * 2) - moves + (level * 5))</code>
+    </div>
+    <ul>
+      <li><code>timeLeft</code> = remaining seconds</li>
+      <li><code>moves</code> = moves used in the current level</li>
+      <li><code>level</code> = current level number</li>
+      <li>Minimum score is 10 to avoid negative scores</li>
+    </ul>
+    <p><strong>Working:</strong> The round score is added to total score, best score is updated per board size, and a <code>+points</code> popup is shown.</p>
+
+    <h3>6.6 Level System (1–20 Predefined Levels)</h3>
+    <p><strong>Working:</strong> The game has 20 predefined levels for each board size. Levels are generated deterministically using a seeded function (<code>mulberry32</code>) so the same level pattern is loaded every time for the same board size and level number. Each level is created by toggling selected cells from a solved board, which guarantees the puzzle is solvable.</p>
+
+    <h3>6.7 Save &amp; Resume</h3>
+    <p><strong>Working:</strong> The game automatically stores progress in <code>localStorage</code> using JSON. On reload, saved settings and game state are restored.</p>
+    <table>
+      <thead>
+        <tr><th>Saved Data</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Settings</td><td>Dark/light mode, color theme, sound on/off</td></tr>
+        <tr><td>Progress</td><td>Board size, level, board state, moves, score, timer, resets, hints</td></tr>
+        <tr><td>Records</td><td>Best scores per board size, completed levels</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.8 Instructions / Tutorial Mode</h3>
+    <p><strong>Working:</strong> The Help modal explains rules. The Tutorial mode shows step-by-step demo screens with a mini 3x3 board and captions (Next/Back). It demonstrates how a move toggles neighbors and how the game is won.</p>
+
+    <div class="page-break"></div>
+
+    <h2>7. JavaScript Logic (Main Functions)</h2>
+    <table>
+      <thead>
+        <tr><th>Function</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>buildBoard()</code></td><td>Creates board buttons dynamically based on selected grid size.</td></tr>
+        <tr><td><code>applyMove(index, countMove)</code></td><td>Toggles the clicked cell and its 4 neighbors; updates move count.</td></tr>
+        <tr><td><code>toggleCell(index)</code></td><td>Switches a single cell ON/OFF and updates UI.</td></tr>
+        <tr><td><code>isSolved()</code></td><td>Checks whether all lights are OFF.</td></tr>
+        <tr><td><code>loadLevel(level, resetMoves)</code></td><td>Loads a predefined level pattern.</td></tr>
+        <tr><td><code>handleWin()</code></td><td>Calculates score, shows animation, saves progress, loads next level.</td></tr>
+        <tr><td><code>startTimer() / handleTimeUp()</code></td><td>Handles 3-minute run timer and timeout.</td></tr>
+        <tr><td><code>saveState() / loadState() / applyLoadedState()</code></td><td>Implements save and resume using localStorage.</td></tr>
+        <tr><td><code>showTutorial() / renderTutorialStep()</code></td><td>Displays step-by-step tutorial demo.</td></tr>
+        <tr><td><code>showModal() / closeModal()</code></td><td>Reusable modal popup system for help/hint/levels/tutorial/messages.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.1 Neighbor Toggle Logic</h3>
+    <p>For a clicked cell, row and column are calculated from its index. Then the code toggles:</p>
+    <ul>
+      <li>Current cell</li>
+      <li>Top neighbor (if row &gt; 0)</li>
+      <li>Bottom neighbor (if row &lt; last row)</li>
+      <li>Left neighbor (if column &gt; 0)</li>
+      <li>Right neighbor (if column &lt; last column)</li>
+    </ul>
+    <p>This ensures edge and corner cells are handled safely.</p>
+
+    <h2>8. Controls and Shortcuts</h2>
+    <table>
+      <thead>
+        <tr><th>Control / Key</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="kbd">H</span></td><td>Show hint</td></tr>
+        <tr><td><span class="kbd">R</span></td><td>Reset current level</td></tr>
+        <tr><td><span class="kbd">Q</span></td><td>Open Help / How to Play</td></tr>
+        <tr><td><span class="kbd">T</span></td><td>Open Tutorial</td></tr>
+        <tr><td><span class="kbd">Ctrl</span></td><td>Restart full run (with confirmation)</td></tr>
+        <tr><td>Hint button</td><td>Shows hint/pattern guidance</td></tr>
+        <tr><td>Reset button</td><td>Reloads the current level</td></tr>
+        <tr><td>Restart button</td><td>Restarts from Level 1</td></tr>
+        <tr><td>Levels button</td><td>Opens level selection (1&ndash;20)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>9. Viva Explanation (Short)</h2>
+    <ul>
+      <li>This is a Lights Out puzzle game made with HTML, CSS, and JavaScript.</li>
+      <li>The board is generated dynamically according to selected grid size (3x3, 5x5, 7x7).</li>
+      <li>On each click, the selected cell and its four neighbors toggle.</li>
+      <li>Levels are predefined and solvable; score is calculated using time, moves, and level.</li>
+      <li>Progress/settings are saved using localStorage, so the game can resume after refresh.</li>
+      <li>Dark mode and color themes are implemented using CSS variables.</li>
+    </ul>
+
+    <h2>10. Conclusion</h2>
+    <p>
+      The project successfully implements a complete Lights Out game with modern and useful features.
+      It demonstrates core web development concepts including DOM manipulation, event handling,
+      conditional logic, timer functions, animations, responsive design, and browser-based data storage.
+    </p>
+
+    <div class="footer">
+      Lights Out Game &mdash; IWT Project Report (HTML, CSS, JavaScript)
+    </div>
+  </div>
+</body>
+</html>

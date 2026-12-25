@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lights Out - A classic puzzle game. Turn all the lights off in as few moves as possible." />
+  <title>Lights Out Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow--a"></div>
+  <div class="bg-glow bg-glow--b"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"/><path d="M10 22h4"/>
+            <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.2 1 2.3V18h6v-1c0-1.1.3-1.7 1-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+        </span>
+        <div>
+          <p class="brand__eyebrow">Classic Puzzle</p>
+          <h1 class="brand__title">Lights Out</h1>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeModeBtn" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark/light mode">
+          <svg id="themeModeIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" aria-pressed="false" title="Toggle sound">
+          <svg id="soundIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="helpBtnTop" aria-label="How to play" title="How to play (Q)">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <section class="setup-bar" aria-label="Game setup">
+        <div class="setup-group">
+          <span class="setup-label">Board</span>
+          <div class="segmented" id="sizeSelector" role="radiogroup" aria-label="Board size">
+            <button type="button" class="segmented__btn" data-size="3" role="radio" aria-checked="false">3×3</button>
+            <button type="button" class="segmented__btn is-active" data-size="5" role="radio" aria-checked="true">5×5</button>
+            <button type="button" class="segmented__btn" data-size="7" role="radio" aria-checked="false">7×7</button>
+          </div>
+        </div>
+        <div class="setup-group setup-group--theme">
+          <span class="setup-label">Theme</span>
+          <div class="theme-swatches" id="themeSwatches" aria-label="Color theme">
+            <button type="button" class="swatch is-active" data-theme="lime" aria-label="Lime theme" aria-pressed="true" title="Lime"></button>
+            <button type="button" class="swatch" data-theme="ocean" aria-label="Ocean theme" aria-pressed="false" title="Ocean"></button>
+            <button type="button" class="swatch" data-theme="sunset" aria-label="Sunset theme" aria-pressed="false" title="Sunset"></button>
+            <button type="button" class="swatch" data-theme="violet" aria-label="Violet theme" aria-pressed="false" title="Violet"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-bar" aria-label="Game status">
+        <div class="stat">
+          <span class="stat__label">Time</span>
+          <span class="stat__value" id="timerDisplay">
+            <svg class="stat__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span id="timeText">03:00</span>
+          </span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Moves</span>
+          <span class="stat__value" id="moveCount">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Score</span>
+          <span class="stat__value" id="scoreCount">0</span>
+        </div>
+        <div class="stat stat--best">
+          <span class="stat__label">Best</span>
+          <span class="stat__value" id="bestCount">0</span>
+        </div>
+      </section>
+
+      <div class="level-bar">
+        <div class="level-bar__left">
+          <p class="level-line" id="levelLine">Level <span id="levelNum">1</span><span class="level-line__muted"> / 20</span></p>
+          <p class="level-sub" id="levelHint">Turn all the lights off</p>
+        </div>
+        <div class="level-bar__right">
+          <button type="button" class="pill-btn" id="levelsBtn" title="Choose level">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            <span>Levels</span>
+          </button>
+          <button type="button" class="pill-btn" id="tutorialBtn" title="Tutorial (T)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span>Tutorial</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="score-pop" id="scorePop" aria-live="polite"></div>
+
+      <section class="board-wrap" aria-label="Game board">
+        <div class="board" id="board" role="grid" aria-label="Lights Out grid">
+          <!-- cells injected by JS -->
+        </div>
+        <div class="board-glow" aria-hidden="true"></div>
+      </section>
+
+      <section class="controls" aria-label="Game controls">
+        <button class="btn btn--primary" id="hintBtn" title="Show hint (H)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18h6"/><path d="M10 22h4"/>
+            <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.2 1 2.3V18h6v-1c0-1.1.3-1.7 1-2.3A7 7 0 0 0 12 2z"/>
+          </svg>
+          <span>Hint <span class="btn__count" id="hintCount">(0)</span></span>
+        </button>
+        <button class="btn" id="resetBtn" title="Reset puzzle (R)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Reset <span class="btn__count" id="resetCount">(0)</span></span>
+        </button>
+        <button class="btn" id="restartBtn" title="Restart whole game (Ctrl)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2v6h6"/><path d="M3 13a9 9 0 1 0 3-7.7L3 8"/>
+          </svg>
+          <span>Restart</span>
+        </button>
+      </section>
+
+      <p class="save-note" id="saveNote" aria-live="polite">Progress auto-saves locally.</p>
+
+      <section class="howto" aria-label="Shortcuts">
+        <p class="howto__title">Shortcuts</p>
+        <div class="howto__chips">
+          <span class="chip"><kbd>H</kbd> Hint</span>
+          <span class="chip"><kbd>R</kbd> Reset</span>
+          <span class="chip"><kbd>Q</kbd> Help</span>
+          <span class="chip"><kbd>T</kbd> Tutorial</span>
+          <span class="chip"><kbd>Ctrl</kbd> Restart</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made with <span class="footer__heart" aria-label="love">&hearts;</span> for IWT Project</p>
+      <p class="footer__sub">Inspired by the classic Lights Out puzzle</p>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div class="modal__icon" id="modalIcon"></div>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Confetti layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
