@@ -6,7 +6,7 @@ Click a tile and it toggles itself and its neighbours. Clear the whole board to 
 
 ## Play
 
-**Live demo:** https://lights-out.onrender.com *(coming soon — deploy in progress)*
+**Live demo:** https://lights-out-bhf2.onrender.com
 
 Or run it locally:
 
